@@ -1,0 +1,42 @@
+﻿<Window x:Class="MovieDesktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MovieDesktop"
+        mc:Ignorable="d"
+        Title="Film nyílvántartó" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,10,0,0" Grid.Row="0">
+            <TextBlock Text="A film címe:"></TextBlock>
+            <TextBox x:Name="tbTitle"></TextBox>
+
+            <TextBlock Text="A film műfaja:"></TextBlock>
+            <TextBox x:Name="tbGenre"></TextBox>
+
+            <TextBlock Text="A film éve:"></TextBlock>
+            <TextBox x:Name="tbYear"></TextBox>
+
+            <TextBlock Text="Értékelés:"></TextBlock>
+            <TextBox x:Name="tbRating"></TextBox>
+
+            <Button Content="Módosít" Click="Button_Click"></Button>
+
+
+        </StackPanel>
+        
+        <DataGrid Grid.Row="1" x:Name="dgMovies" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionChanged="dgMovies_SelectionChanged" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím" Binding="{Binding Title}" Width="*"></DataGridTextColumn>
+                <DataGridTextColumn Header="Műfaj" Binding="{Binding Genre}" Width="*"></DataGridTextColumn>
+                <DataGridTextColumn Header="Megjelenés éve" Binding="{Binding Year}" Width="*"></DataGridTextColumn>
+                <DataGridTextColumn Header="Értékelés" Binding="{Binding Rating}" Width="*"></DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
